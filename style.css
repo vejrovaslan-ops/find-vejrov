@@ -115,178 +115,128 @@ footer {
   }
 }
 
+
+/* VEJRÖV — PRIVATE ACCESS */
+
 .access-section {
-  max-width: 480px;
-  margin: 55px auto 0;
-  text-align: center;
+  position: relative;
+  width: calc(100% - 36px);
+  max-width: 560px;
+  margin: 75px auto 90px;
+  padding: 35px 28px;
+  border: 1px solid #292929;
+  background:
+    linear-gradient(135deg, rgba(150, 0, 0, 0.08), transparent 45%),
+    #050505;
+  text-align: left;
+}
+
+.access-section::before {
+  content: "ACCESS / 001";
+  position: absolute;
+  top: -9px;
+  left: 20px;
+  padding: 0 10px;
+  background: #000;
+  color: #b32626;
+  font-size: 9px;
+  letter-spacing: 3px;
 }
 
 .access-label {
   color: #777;
-  font-size: 10px;
-  letter-spacing: 2px;
-  margin-bottom: 30px;
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-bottom: 45px;
 }
 
 .access-section h2 {
-  font-size: 25px;
-  font-weight: 400;
-  letter-spacing: 1px;
+  max-width: 400px;
+  font-size: clamp(27px, 6vw, 42px);
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  line-height: 1;
   margin-bottom: 22px;
 }
 
-.access-section p {
-  color: #999;
-  font-size: 13px;
+.access-intro {
+  max-width: 380px;
+  color: #888;
+  font-size: 12px;
   line-height: 1.8;
-  margin-bottom: 12px;
+  margin-bottom: 35px;
+}
+
+.access-requirements {
+  border-top: 1px solid #292929;
+}
+
+.requirement {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid #292929;
+  transition: padding-left .25s ease;
+}
+
+.requirement:hover {
+  padding-left: 7px;
+}
+
+.requirement span {
+  color: #a52a2a;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.requirement p {
+  color: #d0d0d0;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
 }
 
 .access-section .instagram-button {
-  margin: 35px auto 0;
+  width: 100%;
+  margin: 35px 0 0;
+  padding: 20px;
+  background: #a51f1f;
+  border: 1px solid #a51f1f;
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: all .25s ease;
+}
+
+.access-section .instagram-button:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #000;
 }
 
 .access-note {
-  margin-top: 20px;
-  color: #555;
+  margin-top: 22px;
+  color: #666;
+  font-family: monospace;
   font-size: 9px;
-  letter-spacing: 1.5px;
-}
-
-.access-section {
-  width: calc(100% - 30px);
-  max-width: 480px;
-  margin: 55px auto;
-  text-align: left;
-}
-
-.access-intro {
-  margin-bottom: 28px;
-}
-
-.access-requirements {
-  border-top: 1px solid #292929;
-}
-
-.requirement {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 20px 0;
-  border-bottom: 1px solid #292929;
-}
-
-.requirement span {
-  color: #777;
-  font-size: 11px;
-  min-width: 22px;
-  padding-top: 2px;
-}
-
-.requirement p {
-  color: #eee;
-  font-size: 13px;
-  line-height: 1.7;
-  margin: 0;
-}
-
-.access-section .instagram-button {
-  width: 100%;
-  margin: 35px 0 0;
-}
-
-.access-note {
   line-height: 1.8;
+  letter-spacing: 1px;
 }
 
-.access-section {
-  width: calc(100% - 30px);
-  max-width: 480px;
-  margin: 55px auto;
-  text-align: left;
-}
+@media (max-width: 600px) {
+  .access-section {
+    margin: 55px auto;
+    padding: 30px 20px;
+  }
 
-.access-intro {
-  margin-bottom: 28px;
-}
+  .access-label {
+    margin-bottom: 38px;
+  }
 
-.access-requirements {
-  border-top: 1px solid #292929;
-}
-
-.requirement {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 20px 0;
-  border-bottom: 1px solid #292929;
-}
-
-.requirement span {
-  color: #777;
-  font-size: 11px;
-  min-width: 22px;
-  padding-top: 2px;
-}
-
-.requirement p {
-  color: #eee;
-  font-size: 13px;
-  line-height: 1.7;
-  margin: 0;
-}
-
-.access-section .instagram-button {
-  width: 100%;
-  margin: 35px 0 0;
-}
-
-.access-note {
-  line-height: 1.8;
-}
-
-.access-section {
-  width: calc(100% - 30px);
-  max-width: 480px;
-  margin: 55px auto;
-  text-align: left;
-}
-
-.access-intro {
-  margin-bottom: 28px;
-}
-
-.access-requirements {
-  border-top: 1px solid #292929;
-}
-
-.requirement {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 20px 0;
-  border-bottom: 1px solid #292929;
-}
-
-.requirement span {
-  color: #777;
-  font-size: 11px;
-  min-width: 22px;
-  padding-top: 2px;
-}
-
-.requirement p {
-  color: #eee;
-  font-size: 13px;
-  line-height: 1.7;
-  margin: 0;
-}
-
-.access-section .instagram-button {
-  width: 100%;
-  margin: 35px 0 0;
-}
-
-.access-note {
-  line-height: 1.8;
+  .requirement {
+    padding: 18px 0;
+  }
 }
