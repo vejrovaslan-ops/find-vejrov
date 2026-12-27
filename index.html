@@ -72,6 +72,27 @@
 </main>
 
 <footer>VEJRÖV® — 2026</footer>
+<script>
+  document.querySelectorAll('.product').forEach((item) => {
+    item.style.cursor = 'pointer';
 
+    item.addEventListener('click', () => {
+      let message = item.querySelector('.coming-soon-message');
+
+      if (!message) {
+        message = document.createElement('div');
+        message.className = 'coming-soon-message';
+        item.appendChild(message);
+      }
+
+      message.textContent = 'СКОРО';
+      message.classList.add('show');
+
+      setTimeout(() => {
+        message.classList.remove('show');
+      }, 1800);
+    });
+  });
+</script>
 </body>
 </html>
