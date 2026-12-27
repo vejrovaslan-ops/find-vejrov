@@ -1,1 +1,6 @@
-
+.logo {
+  width: 150px;
+  height: 76px;
+  object-fit: contain;
+  display: block;
+}
