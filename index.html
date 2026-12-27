@@ -1,121 +1,21 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000">
-<title>VEJRÖV®</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: #000;
-  color: #f1f1f1;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid #222;
-}
-
-.logo {
-  height: 65px;
-  width: auto;
-  object-fit: contain;<img src="assets/file_00000000a17c921083bb0f47eace4e6b.png" alt="VEJRÖV logo" class="logo">
-}
-
-main {
-  max-width: 1500px;
-  margin: auto;
-  padding: 35px 4%;
-}
-
-.heading {
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #777;
-  margin-bottom: 25px;
-}
-
-.products {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.product {
-  min-width: 0;
-}
-
-.product img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  background: #111;
-}
-
-.info {
-  padding: 15px 0 30px;
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-  font-size: 12px;
-  text-transform: uppercase;
-}
-
-.name {
-  line-height: 1.5;
-}
-
-.price {
-  white-space: nowrap;
-}
-
-.status {
-  display: block;
-  margin-top: 7px;
-  color: #777;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-footer {
-  border-top: 1px solid #222;
-  padding: 25px 4%;
-  text-align: center;
-  color: #555;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-@media (max-width: 600px) {
-  header { height: 75px; }
-  .logo { height: 55px; }
-  main { padding: 25px 12px; }
-  .products { gap: 10px; }
-  .info { font-size: 10px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>VEJRÖV®</title>
+  <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
 <header>
   <img
-    src="./file_00000000a17c921083bb0f47eace4e6b.png"
-
     class="logo"
+    src="./file_00000000a17c921083bb0f47eace4e6b.png"
+    alt="VEJRÖV"
   >
 </header>
 
@@ -171,9 +71,7 @@ footer {
   </section>
 </main>
 
-<footer>
-  VEJRÖV® — 2026
-</footer>
+<footer>VEJRÖV® — 2026</footer>
 
 </body>
 </html>
