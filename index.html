@@ -5,203 +5,157 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>VEJRÖV® — FIND US</title>
+<title>VEJRÖV® — 1 ИЗ 10 МЕСТ</title>
 <link rel="stylesheet" href="style.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
-
 <body>
-<div class="container">
 
-<header>
-  <b>VEJRÖV® / НЕЗАВИСИМЫЙ ПРОЕКТ</b>
-  <span>BISHKEK · 001—010</span>
+<header class="topbar">
+<a class="logo" href="#top">VEJRÖV®</a>
+<span>БИШКЕК / KG · АРХИВ 001—010</span>
+<button id="menuToggle">МЕНЮ +</button>
+<nav id="nav">
+<a href="#archive">АРХИВ</a>
+<a href="#locations">10 МЕСТ</a>
+<a href="#mission">ЗАДАНИЕ</a>
+<a href="#clothing">ОДЕЖДА</a>
+</nav>
 </header>
 
-<main>
+<main id="top">
 
 <section class="hero">
-  <div class="eyebrow">
-    FIND VEJRÖV — ГОРОДСКОЙ АРХИВ / ВЫПУСК 001
-  </div>
+<div class="eyebrow">НЕОФИЦИАЛЬНАЯ КОПИЯ / №001</div>
 
-  <div class="stamp">НЕ<br>ДЛЯ<br>ВСЕХ<br>✳</div>
+<img class="hero-image"
+src="images/file_0000000070d491f5b3e2bc0044abec68.png"
+alt="Бишкек — городской архив">
 
-  <h1>VEJRÖV</h1>
+<p class="red">ТЫ ОТКРЫЛ НЕ ТОТ АДРЕС?</p>
 
-  <div class="bottom">
-    <div class="statement">
-      Ты нашёл.<br>
-      Не каждый<br>
-      искал.
-    </div>
+<h1>ТЫ НАШЁЛ.<br>НЕ ВСЕ ИСКАЛИ.</h1>
 
-    <div class="meta">
-      БИШКЕК, КЫРГЫЗСТАН<br>
-      НЕЗАВИСИМАЯ ОДЕЖДА / ГОРОДСКАЯ КУЛЬТУРА<br>
-      СИГНАЛ: <span class="red" id="spot">001</span>
-    </div>
-  </div>
+<div class="hero-bottom">
+<div>
+<strong>01<span>/10</span></strong>
+<small>МЕСТО УЖЕ ОБНАРУЖЕНО</small>
+</div>
+<div>
+<p>Десять точек разбросаны по городу. У каждой — свой след. Собери все десять, чтобы получить ответы.</p>
+<a class="cta" href="#locations">НАЧАТЬ ПОИСК ↘</a>
+</div>
+</div>
 </section>
 
-<div class="divider">
-  <span>АРХИВ / 01</span>
-  <span>ДОСТУП ОТКРЫТ</span>
-  <span>2026—∞</span>
+<div class="ticker">
+НАЙДИ ВСЕ ✳ ПОЛУЧИ ОТВЕТЫ ✳ БИШКЕК ✳ ГОРОД. ДВОРЫ. МЫ.
 </div>
 
-<section class="manifesto">
-  <div class="label">[ МАНИФЕСТ ]</div>
+<section id="archive">
+<div class="label">[ A / ДОКУМЕНТАЦИЯ ]</div>
+<h2>МЫ СОБИРАЕМ<br><span>СЛЕДЫ.</span></h2>
 
-  <h2>
-    Не одежда<br>
-    для витрины.<br>
-    След города<br>
-    на ткани.
-  </h2>
+<div class="gallery">
+<img src="images/file_000000001b7491f5b878664b917dd23f.png" alt="Документ 001">
+<img src="images/file_0000000051b891f5b7f8376773cdd572.png" alt="Документ 002">
+<img src="images/file_00000000781491f5b6e4e937ce3a7602.png" alt="Документ 003">
+<img src="images/file_00000000967491f58cd82d9aa3560f22.png" alt="Документ 004">
+</div>
 </section>
 
-<section class="hunt">
+<section id="locations">
+<div class="label">[ B / КООРДИНАТЫ ]</div>
+<h2>10 МЕСТ.<br><span>ОДИН ГОРОД.</span></h2>
 
-  <div>
-    <div class="label">
-      [ FIND VEJRÖV / ПОЛЕВОЕ ЗАДАНИЕ ]
-    </div>
+<div class="progress">
+<strong id="progress">01/10</strong>
+<span>НАЙДЕНО</span>
+</div>
 
-    <h2>
-      Город<br>
-      оставил<br>
-      знак.
-    </h2>
+<div id="locationList">
+<button data-location="01">01 — ПЕРВАЯ ЗАПИСЬ <span>НАЙДЕНО ↗</span></button>
+<button data-location="02">02 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
+<button data-location="03">03 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
+<button data-location="04">04 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
+<button data-location="05">05 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
+<button data-location="06">06 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
+<button data-location="07">07 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
+<button data-location="08">08 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
+<button data-location="09">09 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
+<button data-location="10">10 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
+</div>
 
-    <p>
-      Десять точек. Десять сигналов.
-      Найди их в городе и собери свой пропуск
-      в архив VEJRÖV. Каждый номер —
-      часть одной истории.
-    </p>
-
-    <p class="red">
-      НЕ ИЩИ РАЗРЕШЕНИЯ. ИЩИ СЛЕД.
-    </p>
-  </div>
-
-  <aside class="ticket">
-    <div class="ticket-top">
-      VEJRÖV / DISCOVERY PASS
-    </div>
-
-    <div class="label">ТВОЙ СИГНАЛ / YOUR SIGNAL</div>
-
-    <div class="number">
-      № <span id="ticket">001</span>
-    </div>
-
-    <small>
-      Это первая точка входа.
-      Регистрация находок и закрытый доступ
-      появятся отдельным этапом.
-      Пока сохрани номер и следи за обновлениями.
-    </small>
-  </aside>
-
+<div id="locationDetail">
+ЗАПИСЬ 01 / ПОДТВЕРЖДЕНА
+<p>Первая точка уже отмечена в архиве.</p>
+</div>
 </section>
 
-<!-- FIELD DOCUMENTATION -->
+<section id="mission">
+<div class="label">[ C / ПОЛЕВОЕ ЗАДАНИЕ ]</div>
+<h2>ТЕПЕРЬ<br>ТВОЯ <span>ОЧЕРЕДЬ.</span></h2>
 
-<section class="submission" id="document">
+<ol>
+<li>ИЗУЧИ АРХИВ.</li>
+<li>НАЙДИ ПОДСКАЗКУ.</li>
+<li>НАЙДИ МЕТКУ В ГОРОДЕ.</li>
+<li>СФОТОГРАФИРУЙ МЕСТО.</li>
+<li>ОТПРАВЬ НАХОДКУ.</li>
+<li>ПОЛУЧИ ПОДТВЕРЖДЕНИЕ.</li>
+</ol>
 
-  <div class="submission-inner">
+<a class="cta" href="#send">ОТПРАВИТЬ НАХОДКУ ↗</a>
+</section>
 
-    <div class="label">
-      [ ДОКУМЕНТАЦИЯ / 001—010 ]
-    </div>
+<section id="send">
+<div class="label">[ D / ПЕРЕДАЧА МАТЕРИАЛА ]</div>
+<h2>ЕСТЬ<br>ФОТО?</h2>
 
-    <div class="submission-content">
+<form id="submissionForm">
+<label>НОМЕР МЕСТА</label>
+<select id="place" required>
+<option value="">ВЫБЕРИ НОМЕР</option>
+<option>01</option><option>02</option><option>03</option>
+<option>04</option><option>05</option><option>06</option>
+<option>07</option><option>08</option><option>09</option>
+<option>10</option>
+</select>
 
-      <div class="submission-copy">
+<label>ОПИСАНИЕ НАХОДКИ</label>
+<textarea id="description" required placeholder="Что ты нашёл?"></textarea>
 
-        <div class="submission-number">
-          ПОЛЕВОЙ АРХИВ · БИШКЕК · 2026
-        </div>
+<label>ТВОЙ КОНТАКТ</label>
+<input id="contact" placeholder="Email или Telegram">
 
-        <h2>
-          СФОТОГРАФИРУЙ<br>
-          МЕСТО.<br>
-          <span>ОСТАВЬ СЛЕД.</span>
-        </h2>
+<button class="cta" type="submit">ПОДГОТОВИТЬ ПИСЬМО ↗</button>
+<p id="formNote">Прикрепи фотографию к письму вручную.</p>
+</form>
+</section>
 
-        <p>
-          Нашёл метку VEJRÖV в городе?
-          Сфотографируй место и отправь нам.
-          Мы сохраним находку в архиве.
-          Каждая точка — часть общей карты.
-        </p>
+<section id="reveal">
+<div class="label">[ E / ДОКУМЕНТ 010 ]</div>
+<h2>ДЕСЯТЬ МЕСТ.<br>ОДНА ИСТОРИЯ.</h2>
+<div class="locked">
+ДОСТУП ЗАКРЫТ.<br>
+ДОКУМЕНТ НЕ ПОЛУЧЕН.
+</div>
+</section>
 
-        <p class="submission-emphasis">
-          10 МЕСТ. 10 СИГНАЛОВ. ОДИН АРХИВ.
-        </p>
-
-        <a class="submission-button"
-           href="mailto:YOUR_EMAIL@gmail.com?subject=VEJR%C3%96V%20%E2%80%94%20FIELD%20DOCUMENTATION">
-          ОТПРАВИТЬ НАХОДКУ ↗
-        </a>
-
-      </div>
-
-      <div class="submission-document">
-
-        <div class="document-top">
-          <span>VEJRÖV / FIELD NOTE</span>
-          <span>№ <span id="doc-number">001</span></span>
-        </div>
-
-        <div class="document-image">
-          <div class="camera-symbol">✳</div>
-          <span>МЕСТО<br>НАЙДЕНО</span>
-          <div class="document-cross">×</div>
-        </div>
-
-        <div class="document-bottom">
-          <span>БИШКЕК, KG</span>
-          <span>АРХИВ / 2026</span>
-        </div>
-
-        <div class="document-stamp">
-          ПОЛЕВОЙ<br>ЭКЗЕМПЛЯР
-        </div>
-
-      </div>
-
-    </div>
-  </div>
+<section id="clothing">
+<div class="label">[ F / ВЕЩИ ]</div>
+<h2>ЭТО НЕ СУВЕНИР.<br><span>ЭТО ТО, ЧТО МЫ НОСИМ.</span></h2>
+<p>Одежда — физическое продолжение архива. Тяжёлые вещи, городские следы, собственная типографика.</p>
+<img class="clothing-image" src="images/file_0000000051b891f5b7f8376773cdd572.png" alt="VEJRÖV printed material">
 </section>
 
 </main>
 
 <footer>
-  <span>VEJRÖV — BISHKEK</span>
-  <span>ДОКУМЕНТИРОВАНО, НЕ РЕКЛАМИРУЕТСЯ.</span>
-  <span>001 / END</span>
+VEJRÖV® — БИШКЕК / KYRGYZSTAN
+<span>ДОКУМЕНТИРОВАНО, НЕ РЕКЛАМИРУЕТСЯ.</span>
 </footer>
 
-</div>
-
-<script>
-const params = new URLSearchParams(window.location.search);
-
-const raw = (params.get('spot') || '001')
-  .replace(/[^0-9]/g, '')
-  .slice(0, 3);
-
-const code = raw.padStart(3, '0');
-
-document.getElementById('spot').textContent = code;
-document.getElementById('ticket').textContent = code;
-document.getElementById('doc-number').textContent = code;
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>
