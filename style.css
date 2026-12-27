@@ -114,3 +114,41 @@ footer {
     margin-top: 50px;
   }
 }
+
+.access-section {
+  max-width: 480px;
+  margin: 55px auto 0;
+  text-align: center;
+}
+
+.access-label {
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.access-section h2 {
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 22px;
+}
+
+.access-section p {
+  color: #999;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.access-section .instagram-button {
+  margin: 35px auto 0;
+}
+
+.access-note {
+  margin-top: 20px;
+  color: #555;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
