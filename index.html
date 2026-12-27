@@ -157,5 +157,42 @@ VEJRÖV® — БИШКЕК / KYRGYZSTAN
 </footer>
 
 <script src="script.js"></script>
+<section id="send">
+  <h2>ТЫ ЧТО-ТО НАШЁЛ?</h2>
+  <p>СФОТОГРАФИРУЙ МЕСТО И ОТПРАВЬ НАМ.</p>
+
+  <form id="submissionForm">
+    <label for="place">НОМЕР МЕСТА</label>
+    <select id="place" required>
+      <option value="">ВЫБЕРИ НОМЕР</option>
+      <option value="01">01</option>
+      <option value="02">02</option>
+      <option value="03">03</option>
+      <option value="04">04</option>
+      <option value="05">05</option>
+      <option value="06">06</option>
+      <option value="07">07</option>
+      <option value="08">08</option>
+      <option value="09">09</option>
+      <option value="10">10</option>
+    </select>
+
+    <label for="photo">ФОТОГРАФИЯ</label>
+    <input type="file" id="photo"
+      accept="image/jpeg,image/png,image/webp" required>
+
+    <label for="description">ОПИШИ НАХОДКУ</label>
+    <textarea id="description" required></textarea>
+
+    <label for="contact">ТВОЙ КОНТАКТ</label>
+    <input id="contact" type="text">
+
+    <button type="submit" class="cta">
+      ОТПРАВИТЬ НАХОДКУ
+    </button>
+
+    <p id="uploadStatus">ЖДЁМ ТВОЮ НАХОДКУ.</p>
+  </form>
+</section>
 </body>
 </html>
