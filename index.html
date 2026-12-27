@@ -112,15 +112,43 @@ alt="Бишкек — городской архив">
 <div class="label">[ D / ПЕРЕДАЧА МАТЕРИАЛА ]</div>
 <h2>ЕСТЬ<br>ФОТО?</h2>
 
-<form id="submissionForm">
-<label>НОМЕР МЕСТА</label>
-<select id="place" required>
-<option value="">ВЫБЕРИ НОМЕР</option>
-<option>01</option><option>02</option><option>03</option>
-<option>04</option><option>05</option><option>06</option>
-<option>07</option><option>08</option><option>09</option>
-<option>10</option>
-</select>
+
+<section id="send">
+  <h2>ТЫ ЧТО-ТО НАШЁЛ?</h2>
+  <p>СФОТОГРАФИРУЙ МЕСТО И ОТПРАВЬ НАМ.</p>
+
+  <form action="mailto:vejrovaslan@gmail.com"
+        method="post"
+        enctype="text/plain">
+
+    <label>НОМЕР МЕСТА</label>
+    <select name="Место" required>
+      <option value="">ВЫБЕРИ НОМЕР</option>
+      <option>01</option>
+      <option>02</option>
+      <option>03</option>
+      <option>04</option>
+      <option>05</option>
+      <option>06</option>
+      <option>07</option>
+      <option>08</option>
+      <option>09</option>
+      <option>10</option>
+    </select>
+
+    <label>ОПИСАНИЕ</label>
+    <textarea name="Описание" required></textarea>
+
+    <label>ТВОЙ КОНТАКТ</label>
+    <input name="Контакт" type="text">
+
+    <button class="cta" type="submit">
+      ОТПРАВИТЬ НАХОДКУ
+    </button>
+  </form>
+
+  <p>НЕ ЗАБУДЬ ПРИКРЕПИТЬ ФОТОГРАФИЮ К ПИСЬМУ.</p>
+</section>
 
 <label>ОПИСАНИЕ НАХОДКИ</label>
 <textarea id="description" required placeholder="Что ты нашёл?"></textarea>
