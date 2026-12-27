@@ -1,292 +1,105 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10110f">
-<title>VEJROV — Ты нашёл</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&family=Russo+One&display=swap" rel="stylesheet">
-
-<style>
-:root {
-  --black: #000000T;
-  --white: #ffffff;
-  --red: #c52222;
-  --grey: #999999;
-  --line: rgba(255,255,255,.2);
-}
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  background: var(--black);
-  color: var(--cream);
-  font-family: 'Roboto Condensed', sans-serif;
-  min-height: 100vh;
-  padding: 25px;
-}
-
-.page {
-  max-width: 1250px;
-  min-height: calc(100vh - 50px);
-  margin: auto;
-  display: flex;
-  flex-direction: column;
-}
-
-
-  
->
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 0 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-.logo {
-  width: 42px;
-  height: 42px;
-  object-fit: contain;
-  display: block;
-}
-
-.location,
-.edition {
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: var(--grey);
-}
-
-main {
-  flex: 1;
-  padding: 85px 0 100px;
-}
-
-.edition {
-  color: var(--orange);
-  margin-bottom: 35px;
-}
-
-h1 {
-  font-family: 'Russo One', sans-serif;
-  font-weight: 400;
-  font-size: clamp(58px, 11.5vw, 145px);
-  line-height: .91;
-  letter-spacing: -3px;
-  text-transform: uppercase;
-}
-
-h1 span {
-  color: var(--orange);
-}
-
-.graphic-line {
-  width: 100%;
-  height: 8px;
-  background: var(--cream);
-  margin-top: 35px;
-  position: relative;
-}
-
-.graphic-line::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 16px;
-  width: 48%;
-  height: 8px;
-  background: var(--orange);
-}
-
-.intro {
-  margin-top: 55px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: end;
-}
-
-.description {
-  max-width: 390px;
-  font-size: 17px;
-  line-height: 1.55;
-  color: #b5b1a5;
-}
-
-.side-note {
-  justify-self: end;
-  text-align: right;
-  font-size: 11px;
-  line-height: 1.8;
-  letter-spacing: 2px;
-  color: var(--grey);
-}
-
-.action {
-  margin-top: 45px;
-}
-
-button {
-  border: 0;
-  background: var(--cream);
-  color: var(--black);
-  padding: 19px 30px;
-  font-family: 'Russo One', sans-serif;
-  font-size: 16px;
-  cursor: pointer;
-  transition: .2s;
-}
-
-button:hover {
-  background: var(--orange);
-  color: var(--cream);
-}
-
-#confirmation {
-  display: none;
-  max-width: 550px;
-  margin-top: 35px;
-  padding: 28px;
-  border: 1px solid var(--line);
-}
-
-#confirmation h2 {
-  font-family: 'Russo One', sans-serif;
-  font-size: 28px;
-  font-weight: 400;
-  margin-bottom: 18px;
-}
-
-#confirmation p {
-  color: #b5b1a5;
-  font-size: 16px;
-  line-height: 1.6;
-  margin-bottom: 25px;
-}
-
-.instagram {
-  color: var(--cream);
-  text-decoration: none;
-  font-size: 13px;
-  letter-spacing: 2px;
-  border-bottom: 2px solid var(--orange);
-  padding-bottom: 6px;
-}
-
-footer {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid var(--line);
-  padding: 18px 0;
-  color: var(--grey);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-@media (max-width: 650px) {
-  body { padding: 18px; }
-
-  main { padding: 85px 0 90px; }
-
-  h1 {
-    font-size: clamp(48px, 13.5vw, 85px);
-    letter-spacing: -2px;
-  }
-
-  .intro {
-    grid-template-columns: 1fr;
-    gap: 25px;
-  }
-
-  .side-note {
-    justify-self: start;
-    text-align: left;
-  }
-
-  footer {
-    gap: 12px;
-    flex-direction: column;
-  }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="VEJRÖV — городской архив Бишкека. Дворы, улицы, следы и найденные места.">
+  <title>VEJRÖV — городской архив</title>
+  <link rel="icon" href="assets/vejrov-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
-
 <body>
-<div class="page">
-
-<header>
-  <img class="logo" src="images/file_00000000a17c921083bb0f47eace4e6b.png">
-</header>
-
-<main>
-  <div class="edition">ГОРОДСКОЙ АРХИВ — № 001</div>
-
-  <h1>
-    ТЫ НАШЁЛ.<br>
-    НЕ КАЖДЫЙ<br>
-    <span>ИСКАЛ.</span>
-  </h1>
-
-  <div class="graphic-line"></div>
-
-  <section class="intro">
-    <p class="description">
-      В городе оставлены метки.
-      Найди одну из них. Запомни номер,
-      написанный рядом. Сфотографируй
-      место и отправь нам.
-    </p>
-
-    <div class="side-note">
-      БИШКЕК<br>
-      УЛИЦЫ / ДВОРЫ / СТЕНЫ<br>
-      НАЙДИ СВОЮ МЕТКУ
-    </div>
-  </section>
-
-  <div class="action">
-    <button onclick="showConfirmation()">Я НАШЁЛ →</button>
-  </div>
-
-  <div id="confirmation">
-    <h2>ТЕПЕРЬ ДОКАЖИ.</h2>
-    <p>
-      Отправь нам фотографию найденного места
-      и номер, написанный на метке.
-      Мы проверим и запомним твою находку.
-    </p>
-    <a class="instagram"
-       href="https://www.instagram.com/vejr.ow/"
-       target="_blank"
-       rel="noopener noreferrer">
-       ОТПРАВИТЬ В INSTAGRAM →
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header wrap">
+    <a class="brand" href="index.html" aria-label="VEJRÖV — главная">
+      <img src="assets/vejrov-logo.png" alt="Эмблема VEJRÖV">
+      <span>VEJRÖV<span class="reg">®</span></span>
     </a>
-  </div>
-</main>
+    <div class="header-meta">БИШКЕК / KG<br><span>ГОРОДСКОЙ АРХИВ · 001—010</span></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">МЕНЮ <span>+</span></button>
+    <nav id="main-nav" class="main-nav">
+      <a href="#archive">АРХИВ</a>
+      <a href="#submit">ОТПРАВИТЬ НАХОДКУ</a>
+      <a href="membership.html">ДОСТУП</a>
+    </nav>
+  </header>
 
-<footer>
-  <span>VEJROV — БИШКЕК, KG</span>
-  <span>ГОРОД. ДВОРЫ. МЫ.</span>
-</footer>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="red-square"></span> FIND VEJRÖV / АРХИВ БИШКЕКА</p>
+        <h1>ГОРОД<br>ОСТАВИЛ<br><em>ЗНАК.</em></h1>
+        <p class="hero-lead">Десять точек. Десять сигналов.<br>Найди их в городе и оставь свой след<br>в архиве VEJRÖV.</p>
+        <a class="text-link" href="#archive">ОТКРЫТЬ АРХИВ <span>↘</span></a>
+      </div>
+      <div class="hero-art">
+        <img src="assets/vejrov-logo.png" alt="Красная эмблема VEJRÖV с белой звездой">
+        <div class="art-caption"><span>FIG. 001</span><span>БИШКЕК · 2026</span></div>
+      </div>
+      <div class="hero-index"><span>КООРДИНАТЫ НЕ СОХРАНЯЮТСЯ</span><span>42°52' С.Ш. / 74°36' В.Д.</span></div>
+    </section>
 
-</div>
+    <div class="ticker" aria-hidden="true"><div>ГОРОД · ДВОРЫ · МЫ · ГОРОД · ДВОРЫ · МЫ · ГОРОД · ДВОРЫ · МЫ ·</div></div>
 
-<script>
-function showConfirmation() {
-  const section = document.getElementById('confirmation');
-  section.style.display = 'block';
-  section.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-</script>
+    <section id="archive" class="section wrap">
+      <div class="section-heading">
+        <p class="eyebrow">01 / КАРТА СЛЕДОВ</p>
+        <h2>АРХИВ<span class="red">.</span></h2>
+        <p class="section-note">Не достопримечательности. Не туристический маршрут.<br>Места, которые обычно проходят мимо.</p>
+      </div>
+      <div class="archive-grid">
+        <a class="archive-card card-featured" href="find/001/index.html">
+          <span class="card-number">001 / 010</span><span class="card-mark">↗</span>
+          <span class="card-bottom"><strong>ДВОР НА ФРУНЗЕ</strong><small>ЦЕНТР · БИШКЕК</small></span>
+        </a>
+        <a class="archive-card card-02" href="find/002/index.html"><span class="card-number">002 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>СТАРЫЙ ПЕРЕХОД</strong><small>МАРШРУТ · 02</small></span></a>
+        <a class="archive-card card-03" href="find/003/index.html"><span class="card-number">003 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>НОЧНОЙ ДВОР</strong><small>МАРШРУТ · 03</small></span></a>
+        <a class="archive-card card-04" href="find/004/index.html"><span class="card-number">004 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>СТЕНА ОБЪЯВЛЕНИЙ</strong><small>МАРШРУТ · 04</small></span></a>
+        <a class="archive-card card-05" href="find/005/index.html"><span class="card-number">005 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ПУСТОЙ КИОСК</strong><small>МАРШРУТ · 05</small></span></a>
+        <a class="archive-card card-06" href="find/006/index.html"><span class="card-number">006 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ЛЕСТНИЧНАЯ КЛЕТКА</strong><small>МАРШРУТ · 06</small></span></a>
+        <a class="archive-card card-07" href="find/007/index.html"><span class="card-number">007 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ПОСЛЕДНИЙ ТРАМВАЙ</strong><small>МАРШРУТ · 07</small></span></a>
+        <a class="archive-card card-08" href="find/008/index.html"><span class="card-number">008 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>СЛЕД НА БЕТОНЕ</strong><small>МАРШРУТ · 08</small></span></a>
+        <a class="archive-card card-09" href="find/009/index.html"><span class="card-number">009 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ТИХИЙ ПРОЕЗД</strong><small>МАРШРУТ · 09</small></span></a>
+        <a class="archive-card card-10" href="find/010/index.html"><span class="card-number">010 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ПОСЛЕДНИЙ СИГНАЛ</strong><small>МАРШРУТ · 10</small></span></a>
+      </div>
+      <p class="archive-disclaimer">Места и подписи в этом стартовом наборе — редакционные заглушки. Замени их на подтверждённые точки и собственные фотографии перед публикацией.</p>
+    </section>
+
+    <section id="submit" class="submit-section">
+      <div class="wrap submit-layout">
+        <div>
+          <p class="eyebrow">02 / ПОЛЕВОЙ МАТЕРИАЛ</p>
+          <h2>ТЫ НАШЁЛ.<br><em>МЫ СОХРАНИМ.</em></h2>
+          <p class="section-note">Сфотографируй место и отправь нам.<br>Мы проверим находку и добавим её в архив.</p>
+          <p class="small-stamp">НЕ ИЩИ РАЗРЕШЕНИЯ. ИЩИ СЛЕД.</p>
+        </div>
+        <form id="submission-form" class="submission-form">
+          <label for="sender-name">ИМЯ / ПСЕВДОНИМ</label>
+          <input id="sender-name" name="name" autocomplete="name" required placeholder="Как тебя указать в архиве?">
+          <label for="sender-email">ПОЧТА ДЛЯ СВЯЗИ</label>
+          <input id="sender-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
+          <label for="place-name">ГДЕ ЭТО?</label>
+          <input id="place-name" name="place" required placeholder="Улица, район или ориентир">
+          <label for="story">ЧТО ТЫ НАШЁЛ?</label>
+          <textarea id="story" name="story" rows="4" required placeholder="Коротко опиши место и его историю..."></textarea>
+          <label for="photo">ФОТО / JPG, PNG, WEBP</label>
+          <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          <button class="button button-red" type="submit">ПОДГОТОВИТЬ ОТПРАВКУ <span>↗</span></button>
+          <p id="form-status" class="form-status" role="status">Форма подготовит письмо. Для автоматической загрузки фото подключи Cloudinary в script.js.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <a class="footer-brand" href="index.html">VEJRÖV<span>®</span></a>
+    <p>БИШКЕК, KG<br>ГОРОД. ДВОРЫ. МЫ.</p>
+    <p>НЕЗАВИСИМЫЙ ГОРОДСКОЙ АРХИВ<br><span id="year"></span> — ∞</p>
+  </footer>
 </body>
 </html>
