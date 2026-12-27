@@ -198,3 +198,49 @@ footer {
 .access-note {
   line-height: 1.8;
 }
+
+.access-section {
+  width: calc(100% - 30px);
+  max-width: 480px;
+  margin: 55px auto;
+  text-align: left;
+}
+
+.access-intro {
+  margin-bottom: 28px;
+}
+
+.access-requirements {
+  border-top: 1px solid #292929;
+}
+
+.requirement {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #292929;
+}
+
+.requirement span {
+  color: #777;
+  font-size: 11px;
+  min-width: 22px;
+  padding-top: 2px;
+}
+
+.requirement p {
+  color: #eee;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.access-section .instagram-button {
+  width: 100%;
+  margin: 35px 0 0;
+}
+
+.access-note {
+  line-height: 1.8;
+}
