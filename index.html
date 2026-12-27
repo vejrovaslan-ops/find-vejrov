@@ -1,105 +1,175 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="VEJRÖV — городской архив Бишкека. Дворы, улицы, следы и найденные места.">
-  <title>VEJRÖV — городской архив</title>
-  <link rel="icon" href="assets/vejrov-logo.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>VEJRÖV®</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  color: #f1f1f1;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  height: 65px;
+  width: auto;
+  object-fit: contain;
+}
+
+main {
+  max-width: 1500px;
+  margin: auto;
+  padding: 35px 4%;
+}
+
+.heading {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.product {
+  min-width: 0;
+}
+
+.product img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: #111;
+}
+
+.info {
+  padding: 15px 0 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.name {
+  line-height: 1.5;
+}
+
+.price {
+  white-space: nowrap;
+}
+
+.status {
+  display: block;
+  margin-top: 7px;
+  color: #777;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+footer {
+  border-top: 1px solid #222;
+  padding: 25px 4%;
+  text-align: center;
+  color: #555;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  header { height: 75px; }
+  .logo { height: 55px; }
+  main { padding: 25px 12px; }
+  .products { gap: 10px; }
+  .info { font-size: 10px; }
+}
+</style>
 </head>
+
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <header class="site-header wrap">
-    <a class="brand" href="index.html" aria-label="VEJRÖV — главная">
-      <img src="assets/vejrov-logo.png" alt="Эмблема VEJRÖV">
-      <span>VEJRÖV<span class="reg">®</span></span>
-    </a>
-    <div class="header-meta">БИШКЕК / KG<br><span>ГОРОДСКОЙ АРХИВ · 001—010</span></div>
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">МЕНЮ <span>+</span></button>
-    <nav id="main-nav" class="main-nav">
-      <a href="#archive">АРХИВ</a>
-      <a href="#submit">ОТПРАВИТЬ НАХОДКУ</a>
-      <a href="membership.html">ДОСТУП</a>
-    </nav>
-  </header>
 
-  <main>
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="red-square"></span> FIND VEJRÖV / АРХИВ БИШКЕКА</p>
-        <h1>ГОРОД<br>ОСТАВИЛ<br><em>ЗНАК.</em></h1>
-        <p class="hero-lead">Десять точек. Десять сигналов.<br>Найди их в городе и оставь свой след<br>в архиве VEJRÖV.</p>
-        <a class="text-link" href="#archive">ОТКРЫТЬ АРХИВ <span>↘</span></a>
-      </div>
-      <div class="hero-art">
-        <img src="assets/vejrov-logo.png" alt="Красная эмблема VEJRÖV с белой звездой">
-        <div class="art-caption"><span>FIG. 001</span><span>БИШКЕК · 2026</span></div>
-      </div>
-      <div class="hero-index"><span>КООРДИНАТЫ НЕ СОХРАНЯЮТСЯ</span><span>42°52' С.Ш. / 74°36' В.Д.</span></div>
-    </section>
+<header>
+  <img class="logo" src="assets/vejrov-logo.png" alt="VEJRÖV">
+</header>
 
-    <div class="ticker" aria-hidden="true"><div>ГОРОД · ДВОРЫ · МЫ · ГОРОД · ДВОРЫ · МЫ · ГОРОД · ДВОРЫ · МЫ ·</div></div>
+<main>
+  <div class="heading">КОЛЛЕКЦИЯ / 001</div>
 
-    <section id="archive" class="section wrap">
-      <div class="section-heading">
-        <p class="eyebrow">01 / КАРТА СЛЕДОВ</p>
-        <h2>АРХИВ<span class="red">.</span></h2>
-        <p class="section-note">Не достопримечательности. Не туристический маршрут.<br>Места, которые обычно проходят мимо.</p>
-      </div>
-      <div class="archive-grid">
-        <a class="archive-card card-featured" href="find/001/index.html">
-          <span class="card-number">001 / 010</span><span class="card-mark">↗</span>
-          <span class="card-bottom"><strong>ДВОР НА ФРУНЗЕ</strong><small>ЦЕНТР · БИШКЕК</small></span>
-        </a>
-        <a class="archive-card card-02" href="find/002/index.html"><span class="card-number">002 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>СТАРЫЙ ПЕРЕХОД</strong><small>МАРШРУТ · 02</small></span></a>
-        <a class="archive-card card-03" href="find/003/index.html"><span class="card-number">003 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>НОЧНОЙ ДВОР</strong><small>МАРШРУТ · 03</small></span></a>
-        <a class="archive-card card-04" href="find/004/index.html"><span class="card-number">004 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>СТЕНА ОБЪЯВЛЕНИЙ</strong><small>МАРШРУТ · 04</small></span></a>
-        <a class="archive-card card-05" href="find/005/index.html"><span class="card-number">005 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ПУСТОЙ КИОСК</strong><small>МАРШРУТ · 05</small></span></a>
-        <a class="archive-card card-06" href="find/006/index.html"><span class="card-number">006 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ЛЕСТНИЧНАЯ КЛЕТКА</strong><small>МАРШРУТ · 06</small></span></a>
-        <a class="archive-card card-07" href="find/007/index.html"><span class="card-number">007 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ПОСЛЕДНИЙ ТРАМВАЙ</strong><small>МАРШРУТ · 07</small></span></a>
-        <a class="archive-card card-08" href="find/008/index.html"><span class="card-number">008 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>СЛЕД НА БЕТОНЕ</strong><small>МАРШРУТ · 08</small></span></a>
-        <a class="archive-card card-09" href="find/009/index.html"><span class="card-number">009 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ТИХИЙ ПРОЕЗД</strong><small>МАРШРУТ · 09</small></span></a>
-        <a class="archive-card card-10" href="find/010/index.html"><span class="card-number">010 / 010</span><span class="card-mark">↗</span><span class="card-bottom"><strong>ПОСЛЕДНИЙ СИГНАЛ</strong><small>МАРШРУТ · 10</small></span></a>
-      </div>
-      <p class="archive-disclaimer">Места и подписи в этом стартовом наборе — редакционные заглушки. Замени их на подтверждённые точки и собственные фотографии перед публикацией.</p>
-    </section>
+  <section class="products">
 
-    <section id="submit" class="submit-section">
-      <div class="wrap submit-layout">
+    <article class="product">
+      <img src="assets/hoodie-black.jpg" alt="Чёрное худи">
+      <div class="info">
         <div>
-          <p class="eyebrow">02 / ПОЛЕВОЙ МАТЕРИАЛ</p>
-          <h2>ТЫ НАШЁЛ.<br><em>МЫ СОХРАНИМ.</em></h2>
-          <p class="section-note">Сфотографируй место и отправь нам.<br>Мы проверим находку и добавим её в архив.</p>
-          <p class="small-stamp">НЕ ИЩИ РАЗРЕШЕНИЯ. ИЩИ СЛЕД.</p>
+          <div class="name">Худи / Чёрный</div>
+          <span class="status">СКОРО</span>
         </div>
-        <form id="submission-form" class="submission-form">
-          <label for="sender-name">ИМЯ / ПСЕВДОНИМ</label>
-          <input id="sender-name" name="name" autocomplete="name" required placeholder="Как тебя указать в архиве?">
-          <label for="sender-email">ПОЧТА ДЛЯ СВЯЗИ</label>
-          <input id="sender-email" name="email" type="email" autocomplete="email" required placeholder="name@example.com">
-          <label for="place-name">ГДЕ ЭТО?</label>
-          <input id="place-name" name="place" required placeholder="Улица, район или ориентир">
-          <label for="story">ЧТО ТЫ НАШЁЛ?</label>
-          <textarea id="story" name="story" rows="4" required placeholder="Коротко опиши место и его историю..."></textarea>
-          <label for="photo">ФОТО / JPG, PNG, WEBP</label>
-          <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
-          <button class="button button-red" type="submit">ПОДГОТОВИТЬ ОТПРАВКУ <span>↗</span></button>
-          <p id="form-status" class="form-status" role="status">Форма подготовит письмо. Для автоматической загрузки фото подключи Cloudinary в script.js.</p>
-        </form>
+        <div class="price">$65</div>
       </div>
-    </section>
-  </main>
+    </article>
 
-  <footer class="site-footer wrap">
-    <a class="footer-brand" href="index.html">VEJRÖV<span>®</span></a>
-    <p>БИШКЕК, KG<br>ГОРОД. ДВОРЫ. МЫ.</p>
-    <p>НЕЗАВИСИМЫЙ ГОРОДСКОЙ АРХИВ<br><span id="year"></span> — ∞</p>
-  </footer>
+    <article class="product">
+      <img src="assets/hoodie-grey.jpg" alt="Серое худи">
+      <div class="info">
+        <div>
+          <div class="name">Худи / Серый</div>
+          <span class="status">СКОРО</span>
+        </div>
+        <div class="price">$65</div>
+      </div>
+    </article>
+
+    <article class="product">
+      <img src="assets/bottoms-black.jpg" alt="Чёрные брюки">
+      <div class="info">
+        <div>
+          <div class="name">Брюки / Чёрный</div>
+          <span class="status">СКОРО</span>
+        </div>
+        <div class="price">$55</div>
+      </div>
+    </article>
+
+    <article class="product">
+      <img src="assets/bottoms-grey.jpg" alt="Серые брюки">
+      <div class="info">
+        <div>
+          <div class="name">Брюки / Серый</div>
+          <span class="status">СКОРО</span>
+        </div>
+        <div class="price">$55</div>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer>
+  VEJRÖV® — 2026
+</footer>
+
 </body>
 </html>
