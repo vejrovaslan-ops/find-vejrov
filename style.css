@@ -24,7 +24,8 @@ header {
   width: 190px;
   height: 100px;
   object-fit: contain;
-  background: #000;
+  object-position: center;
+  background: #000000;
 }
 
 main {
