@@ -2,11 +2,14 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>VEJRÖV — FIND US</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>VEJRÖV® — FIND US</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -24,9 +27,7 @@
     FIND VEJRÖV — ГОРОДСКОЙ АРХИВ / ВЫПУСК 001
   </div>
 
-  <div class="stamp">
-    НЕ<br>ДЛЯ<br>ВСЕХ<br>✳
-  </div>
+  <div class="stamp">НЕ<br>ДЛЯ<br>ВСЕХ<br>✳</div>
 
   <h1>VEJRÖV</h1>
 
@@ -108,6 +109,76 @@
 
 </section>
 
+<!-- FIELD DOCUMENTATION -->
+
+<section class="submission" id="document">
+
+  <div class="submission-inner">
+
+    <div class="label">
+      [ ДОКУМЕНТАЦИЯ / 001—010 ]
+    </div>
+
+    <div class="submission-content">
+
+      <div class="submission-copy">
+
+        <div class="submission-number">
+          ПОЛЕВОЙ АРХИВ · БИШКЕК · 2026
+        </div>
+
+        <h2>
+          СФОТОГРАФИРУЙ<br>
+          МЕСТО.<br>
+          <span>ОСТАВЬ СЛЕД.</span>
+        </h2>
+
+        <p>
+          Нашёл метку VEJRÖV в городе?
+          Сфотографируй место и отправь нам.
+          Мы сохраним находку в архиве.
+          Каждая точка — часть общей карты.
+        </p>
+
+        <p class="submission-emphasis">
+          10 МЕСТ. 10 СИГНАЛОВ. ОДИН АРХИВ.
+        </p>
+
+        <a class="submission-button"
+           href="mailto:YOUR_EMAIL@gmail.com?subject=VEJR%C3%96V%20%E2%80%94%20FIELD%20DOCUMENTATION">
+          ОТПРАВИТЬ НАХОДКУ ↗
+        </a>
+
+      </div>
+
+      <div class="submission-document">
+
+        <div class="document-top">
+          <span>VEJRÖV / FIELD NOTE</span>
+          <span>№ <span id="doc-number">001</span></span>
+        </div>
+
+        <div class="document-image">
+          <div class="camera-symbol">✳</div>
+          <span>МЕСТО<br>НАЙДЕНО</span>
+          <div class="document-cross">×</div>
+        </div>
+
+        <div class="document-bottom">
+          <span>БИШКЕК, KG</span>
+          <span>АРХИВ / 2026</span>
+        </div>
+
+        <div class="document-stamp">
+          ПОЛЕВОЙ<br>ЭКЗЕМПЛЯР
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -120,6 +191,7 @@
 
 <script>
 const params = new URLSearchParams(window.location.search);
+
 const raw = (params.get('spot') || '001')
   .replace(/[^0-9]/g, '')
   .slice(0, 3);
@@ -128,6 +200,7 @@ const code = raw.padStart(3, '0');
 
 document.getElementById('spot').textContent = code;
 document.getElementById('ticket').textContent = code;
+document.getElementById('doc-number').textContent = code;
 </script>
 
 </body>
