@@ -14,10 +14,10 @@ body {
 }
 
 .logo {
-  font-family: 'Russo One', sans-serif;
-  font-size: 17px;
-  letter-spacing: 1.5px;
-  color: var(--red);
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
 }
 
 .edition {
