@@ -330,3 +330,191 @@ footer {
 @media(prefers-reduced-motion: reduce) {
   h1 { animation: none; }
 }
+
+/* VEJRÖV — FIELD DOCUMENTATION */
+
+.submission {
+  background: #080808;
+  color: #f0eee7;
+  border-top: 1px solid #30302d;
+  border-bottom: 1px solid #30302d;
+  padding: 90px 0;
+}
+
+.submission-inner {
+  width: min(1160px, calc(100% - 48px));
+  margin: auto;
+}
+
+.submission-content {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 55px;
+  margin-top: 55px;
+}
+
+.submission-number {
+  color: #b52b22;
+  font-size: 9px;
+  letter-spacing: .18em;
+  margin-bottom: 25px;
+}
+
+.submission h2 {
+  font-family: 'Oswald', sans-serif;
+  font-size: clamp(48px, 7vw, 85px);
+  line-height: .86;
+  font-weight: 700;
+  letter-spacing: -.045em;
+  margin: 0;
+  color: #f0eee7;
+}
+
+.submission h2 span {
+  color: #b52b22;
+}
+
+.submission-copy p {
+  max-width: 460px;
+  color: #999;
+  font-size: 11px;
+  line-height: 2;
+  margin-top: 28px;
+}
+
+.submission-copy .submission-emphasis {
+  color: #f0eee7;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.submission-button {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 17px 22px;
+  background: #f0eee7;
+  color: #080808;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  border: 1px solid #f0eee7;
+  transition: .2s ease;
+}
+
+.submission-button:hover {
+  background: #b52b22;
+  color: white;
+  border-color: #b52b22;
+}
+
+/* ARCHIVE DOCUMENT */
+
+.submission-document {
+  position: relative;
+  background: #e5e1d5;
+  color: #111;
+  padding: 17px;
+  transform: rotate(1.5deg);
+  box-shadow: 8px 8px 0 #b52b22;
+}
+
+.document-top,
+.document-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.document-top {
+  border-bottom: 1px solid #999;
+  padding-bottom: 12px;
+}
+
+.document-image {
+  min-height: 280px;
+  margin: 13px 0;
+  background:
+    linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12)),
+    repeating-linear-gradient(
+      0deg,
+      #c6c2b6 0px,
+      #c6c2b6 2px,
+      #d8d4c8 3px
+    );
+  border: 1px solid #aaa;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  line-height: .95;
+}
+
+.camera-symbol {
+  font-size: 55px;
+  margin-bottom: 18px;
+}
+
+.document-cross {
+  position: absolute;
+  right: 15px;
+  bottom: 10px;
+  color: #b52b22;
+  font-size: 28px;
+}
+
+.document-bottom {
+  border-top: 1px solid #999;
+  padding-top: 12px;
+}
+
+.document-stamp {
+  position: absolute;
+  right: 25px;
+  top: 100px;
+  border: 2px solid #b52b22;
+  color: #b52b22;
+  padding: 9px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  transform: rotate(-10deg);
+}
+
+@media(max-width:700px) {
+  .submission {
+    padding: 60px 0;
+  }
+
+  .submission-inner {
+    width: calc(100% - 30px);
+  }
+
+  .submission-content {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    margin-top: 40px;
+  }
+
+  .submission h2 {
+    font-size: clamp(48px, 13vw, 72px);
+  }
+
+  .submission-document {
+    max-width: 420px;
+  }
+
+  .document-image {
+    min-height: 230px;
+  }
+}
