@@ -3,224 +3,453 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>VEJRÖV® — 1 ИЗ 10 МЕСТ</title>
-<link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-</head>
-<body>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<title>vejrov — городской архив</title>
 
-<header class="topbar">
-<a class="logo" href="#top">VEJRÖV®</a>
-<span>БИШКЕК / KG · АРХИВ 001—010</span>
-<button id="menuToggle">МЕНЮ +</button>
-<nav id="nav">
-<a href="#archive">АРХИВ</a>
-<a href="#locations">10 МЕСТ</a>
-<a href="#mission">ЗАДАНИЕ</a>
-<a href="#clothing">ОДЕЖДА</a>
-</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+@font-face {
+  font-family: Soviet;
+  src: url("assets/fonts/USSR-Stencil.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --bg:#11110f;
+  --paper:#e9e4d8;
+  --red:#a63c32;
+  --muted:#858176;
+  --line:#39372f;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--paper);
+  font-family:"Courier New",monospace;
+  font-size:13px;
+}
+.page {width:min(760px,calc(100% - 36px));margin:auto}
+header {
+  height:72px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+}
+.logo {
+  font-family:Soviet,Impact,sans-serif;
+  font-size:29px;
+  letter-spacing:1px;
+}
+.meta {font-size:10px;color:var(--muted)}
+main {padding:65px 0 90px}
+.kicker {
+  color:var(--red);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:26px;
+}
+h1,h2 {
+  font-family:Soviet,Impact,sans-serif;
+  font-weight:normal;
+  text-transform:uppercase;
+}
+h1 {font-size:clamp(65px,12vw,110px);line-height:.95}
+h2 {font-size:25px;margin-bottom:22px}
+.intro {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:390px;
+  margin-top:25px;
+}
+hr {border:0;border-top:1px solid var(--line);margin:42px 0}
+.counter {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.counter strong {
+  font-family:Soviet,Impact,sans-serif;
+  font-size:35px;
+  font-weight:normal;
+}
+.counter span {font-size:10px;color:var(--red)}
+label {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin:16px 0 7px;
+}
+input,textarea {
+  width:100%;
+  padding:14px;
+  background:#171713;
+  border:1px solid var(--line);
+  color:var(--paper);
+  outline:none;
+  font:inherit;
+}
+input:focus,textarea:focus {border-color:var(--red)}
+textarea {min-height:90px;resize:vertical}
+button {
+  padding:14px 18px;
+  background:var(--paper);
+  color:var(--bg);
+  border:1px solid var(--paper);
+  font:inherit;
+  font-size:10px;
+  letter-spacing:1px;
+  cursor:pointer;
+}
+button:hover {background:var(--red);border-color:var(--red);color:white}
+button.secondary {
+  background:transparent;
+  color:var(--paper);
+  border-color:var(--line);
+}
+button.reject {background:transparent;color:var(--red);border-color:var(--red)}
+.actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:17px}
+.hidden {display:none!important}
+.notice {font-size:11px;color:var(--muted);line-height:1.7;margin-top:14px}
+.entry {
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+.entry-head {display:flex;justify-content:space-between;gap:10px}
+.entry p {color:var(--muted);margin-top:10px;line-height:1.7}
+.entry img {width:100%;max-height:320px;object-fit:cover;margin-top:14px}
+.status {font-size:10px;color:var(--red)}
+footer {
+  border-top:1px solid var(--line);
+  padding:25px 0 35px;
+  color:var(--muted);
+  font-size:10px;
+  display:flex;
+  justify-content:space-between;
+}
+#message {color:var(--red);font-size:11px;margin-top:20px;line-height:1.6}
+@media(max-width:550px) {
+  main {padding-top:45px}
+  h1 {font-size:70px}
+  footer {flex-direction:column;gap:10px}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header>
+  <a class="logo" href="#">vejrov</a>
+  <span class="meta">БИШКЕК / KG</span>
 </header>
 
-<main id="top">
+<main>
+  <div class="kicker">ГОРОДСКОЙ АРХИВ / 001</div>
+  <h1>НАЙДИ<br>СВОЁ<br>МЕСТО.</h1>
+  <p class="intro">
+    Десять мест. Один город.
+    Фотографируй найденное.
+    Отправляй нам. Мы сохраним.
+  </p>
 
-<section class="hero">
-<div class="eyebrow">НЕОФИЦИАЛЬНАЯ КОПИЯ / №001</div>
+  <hr>
 
-<img class="hero-image"
-src="images/file_0000000070d491f5b3e2bc0044abec68.png"
-alt="Бишкек — городской архив">
+  <div class="counter">
+    <strong>01 / 10</strong>
+    <span>МЕСТО НАЙДЕНО</span>
+  </div>
 
-<p class="red">ТЫ ОТКРЫЛ НЕ ТОТ АДРЕС?</p>
+  <hr>
 
-<h1>ТЫ НАШЁЛ.<br>НЕ ВСЕ ИСКАЛИ.</h1>
+  <!-- LOGIN -->
+  <section id="loginSection">
+    <h2>ЛИЧНЫЙ ДОСТУП</h2>
+    <label>ПОЧТА</label>
+    <input id="email" type="email" placeholder="Электронная почта">
+    <label>ПАРОЛЬ</label>
+    <input id="password" type="password" placeholder="Пароль">
+    <div class="actions">
+      <button onclick="login()">ВОЙТИ</button>
+      <button class="secondary" onclick="register()">РЕГИСТРАЦИЯ</button>
+    </div>
+    <p class="notice">Личный кабинет участника городского архива.</p>
+  </section>
 
-<div class="hero-bottom">
-<div>
-<strong>01<span>/10</span></strong>
-<small>МЕСТО УЖЕ ОБНАРУЖЕНО</small>
-</div>
-<div>
-<p>Десять точек разбросаны по городу. У каждой — свой след. Собери все десять, чтобы получить ответы.</p>
-<a class="cta" href="#locations">НАЧАТЬ ПОИСК ↘</a>
-</div>
-</div>
-</section>
+  <!-- USER -->
+  <section id="userSection" class="hidden">
+    <div class="kicker">ЛИЧНЫЙ КАБИНЕТ</div>
+    <h2 id="userName">УЧАСТНИК</h2>
 
-<div class="ticker">
-НАЙДИ ВСЕ ✳ ПОЛУЧИ ОТВЕТЫ ✳ БИШКЕК ✳ ГОРОД. ДВОРЫ. МЫ.
-</div>
+    <div class="counter">
+      <span>МОИ НАХОДКИ</span>
+      <strong id="userCount">00</strong>
+    </div>
 
-<section id="archive">
-<div class="label">[ A / ДОКУМЕНТАЦИЯ ]</div>
-<h2>МЫ СОБИРАЕМ<br><span>СЛЕДЫ.</span></h2>
+    <hr>
 
-<div class="gallery">
-<img src="images/file_000000001b7491f5b878664b917dd23f.png" alt="Документ 001">
-<img src="images/file_0000000051b891f5b7f8376773cdd572.png" alt="Документ 002">
-<img src="images/file_00000000781491f5b6e4e937ce3a7602.png" alt="Документ 003">
-<img src="images/file_00000000967491f58cd82d9aa3560f22.png" alt="Документ 004">
-</div>
-</section>
+    <h2>НОВАЯ НАХОДКА</h2>
+    <label>ОПИСАНИЕ МЕСТА</label>
+    <textarea id="description" placeholder="Что ты нашёл? Где это находится?"></textarea>
+    <label>ФОТОГРАФИЯ</label>
+    <input id="photo" type="file" accept="image/*">
+    <div class="actions">
+      <button onclick="submitDiscovery()">ОТПРАВИТЬ</button>
+    </div>
 
-<section id="locations">
-<div class="label">[ B / КООРДИНАТЫ ]</div>
-<h2>10 МЕСТ.<br><span>ОДИН ГОРОД.</span></h2>
+    <p class="notice">Находка засчитывается после проверки.</p>
 
-<div class="progress">
-<strong id="progress">01/10</strong>
-<span>НАЙДЕНО</span>
-</div>
+    <hr>
+    <h2>МОИ ОТПРАВКИ</h2>
+    <div id="myEntries"></div>
 
-<div id="locationList">
-<button data-location="01">01 — ПЕРВАЯ ЗАПИСЬ <span>НАЙДЕНО ↗</span></button>
-<button data-location="02">02 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
-<button data-location="03">03 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
-<button data-location="04">04 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
-<button data-location="05">05 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
-<button data-location="06">06 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
-<button data-location="07">07 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
-<button data-location="08">08 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
-<button data-location="09">09 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
-<button data-location="10">10 — ЗАПИСЬ ОТСУТСТВУЕТ <span>НЕИЗВЕСТНО</span></button>
-</div>
+    <hr>
+    <button class="secondary" onclick="logout()">ВЫЙТИ</button>
+  </section>
 
-<div id="locationDetail">
-ЗАПИСЬ 01 / ПОДТВЕРЖДЕНА
-<p>Первая точка уже отмечена в архиве.</p>
-</div>
-</section>
+  <!-- ADMIN -->
+  <section id="adminSection" class="hidden">
+    <div class="kicker">ЗАКРЫТЫЙ РАЗДЕЛ</div>
+    <h2>АДМИНИСТРАЦИЯ</h2>
 
-<section id="mission">
-<div class="label">[ C / ПОЛЕВОЕ ЗАДАНИЕ ]</div>
-<h2>ТЕПЕРЬ<br>ТВОЯ <span>ОЧЕРЕДЬ.</span></h2>
+    <div class="counter">
+      <span>УЧАСТНИКОВ</span>
+      <strong id="totalUsers">00</strong>
+    </div>
+    <div class="counter">
+      <span>ПОДТВЕРЖДЁННЫХ НАХОДОК</span>
+      <strong id="totalFinds">00</strong>
+    </div>
 
-<ol>
-<li>ИЗУЧИ АРХИВ.</li>
-<li>НАЙДИ ПОДСКАЗКУ.</li>
-<li>НАЙДИ МЕТКУ В ГОРОДЕ.</li>
-<li>СФОТОГРАФИРУЙ МЕСТО.</li>
-<li>ОТПРАВЬ НАХОДКУ.</li>
-<li>ПОЛУЧИ ПОДТВЕРЖДЕНИЕ.</li>
-</ol>
+    <hr>
+    <h2>УЧАСТНИКИ</h2>
+    <div id="userList"></div>
 
-<a class="cta" href="#send">ОТПРАВИТЬ НАХОДКУ ↗</a>
-</section>
+    <hr>
+    <h2>ОТПРАВКИ</h2>
+    <div id="submissionList"></div>
 
-<section id="send">
-<div class="label">[ D / ПЕРЕДАЧА МАТЕРИАЛА ]</div>
-<h2>ЕСТЬ<br>ФОТО?</h2>
+    <hr>
+    <button class="secondary" onclick="logout()">ВЫЙТИ</button>
+  </section>
 
-
-<section id="send">
-  <h2>ТЫ ЧТО-ТО НАШЁЛ?</h2>
-  <p>СФОТОГРАФИРУЙ МЕСТО И ОТПРАВЬ НАМ.</p>
-
-  <form action="mailto:vejrovaslan@gmail.com"
-        method="post"
-        enctype="text/plain">
-
-    <label>НОМЕР МЕСТА</label>
-    <select name="Место" required>
-      <option value="">ВЫБЕРИ НОМЕР</option>
-      <option>01</option>
-      <option>02</option>
-      <option>03</option>
-      <option>04</option>
-      <option>05</option>
-      <option>06</option>
-      <option>07</option>
-      <option>08</option>
-      <option>09</option>
-      <option>10</option>
-    </select>
-
-    <label>ОПИСАНИЕ</label>
-    <textarea name="Описание" required></textarea>
-
-    <label>ТВОЙ КОНТАКТ</label>
-    <input name="Контакт" type="text">
-
-    <button class="cta" type="submit">
-      ОТПРАВИТЬ НАХОДКУ
-    </button>
-  </form>
-
-  <p>НЕ ЗАБУДЬ ПРИКРЕПИТЬ ФОТОГРАФИЮ К ПИСЬМУ.</p>
-</section>
-
-<label>ОПИСАНИЕ НАХОДКИ</label>
-<textarea id="description" required placeholder="Что ты нашёл?"></textarea>
-
-<label>ТВОЙ КОНТАКТ</label>
-<input id="contact" placeholder="Email или Telegram">
-
-<button class="cta" type="submit">ПОДГОТОВИТЬ ПИСЬМО ↗</button>
-<p id="formNote">Прикрепи фотографию к письму вручную.</p>
-</form>
-</section>
-
-<section id="reveal">
-<div class="label">[ E / ДОКУМЕНТ 010 ]</div>
-<h2>ДЕСЯТЬ МЕСТ.<br>ОДНА ИСТОРИЯ.</h2>
-<div class="locked">
-ДОСТУП ЗАКРЫТ.<br>
-ДОКУМЕНТ НЕ ПОЛУЧЕН.
-</div>
-</section>
-
-<section id="clothing">
-<div class="label">[ F / ВЕЩИ ]</div>
-<h2>ЭТО НЕ СУВЕНИР.<br><span>ЭТО ТО, ЧТО МЫ НОСИМ.</span></h2>
-<p>Одежда — физическое продолжение архива. Тяжёлые вещи, городские следы, собственная типографика.</p>
-<img class="clothing-image" src="images/file_0000000051b891f5b7f8376773cdd572.png" alt="VEJRÖV printed material">
-</section>
-
+  <div id="message"></div>
 </main>
 
 <footer>
-VEJRÖV® — БИШКЕК / KYRGYZSTAN
-<span>ДОКУМЕНТИРОВАНО, НЕ РЕКЛАМИРУЕТСЯ.</span>
+  <span>VEJROV — БИШКЕК, KG</span>
+  <span>ГОРОД. ДВОРЫ. МЫ.</span>
 </footer>
+</div>
 
-<script src="script.js"></script>
-<section id="send">
-  <h2>ТЫ ЧТО-ТО НАШЁЛ?</h2>
-  <p>СФОТОГРАФИРУЙ МЕСТО И ОТПРАВЬ НАМ.</p>
+<script>
+/* INSERT YOUR SUPABASE PROJECT DETAILS */
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
 
-  <form id="submissionForm">
-    <label for="place">НОМЕР МЕСТА</label>
-    <select id="place" required>
-      <option value="">ВЫБЕРИ НОМЕР</option>
-      <option value="01">01</option>
-      <option value="02">02</option>
-      <option value="03">03</option>
-      <option value="04">04</option>
-      <option value="05">05</option>
-      <option value="06">06</option>
-      <option value="07">07</option>
-      <option value="08">08</option>
-      <option value="09">09</option>
-      <option value="10">10</option>
-    </select>
+const db = supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-    <label for="photo">ФОТОГРАФИЯ</label>
-    <input type="file" id="photo"
-      accept="image/jpeg,image/png,image/webp" required>
+let currentUser = null;
+let admin = false;
 
-    <label for="description">ОПИШИ НАХОДКУ</label>
-    <textarea id="description" required></textarea>
+const $ = id => document.getElementById(id);
+const say = text => $("message").textContent = text;
 
-    <label for="contact">ТВОЙ КОНТАКТ</label>
-    <input id="contact" type="text">
+function screen(name) {
+  ["loginSection","userSection","adminSection"].forEach(id =>
+    $(id).classList.toggle("hidden",id !== name)
+  );
+}
 
-    <button type="submit" class="cta">
-      ОТПРАВИТЬ НАХОДКУ
-    </button>
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
 
-    <p id="uploadStatus">ЖДЁМ ТВОЮ НАХОДКУ.</p>
-  </form>
-</section>
+async function register() {
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  if(!email || password.length < 8)
+    return say("Введите почту и пароль минимум из 8 символов.");
+
+  const username = email.split("@")[0];
+
+  const {data,error} = await db.auth.signUp({
+    email,password,
+    options:{data:{username}}
+  });
+
+  if(error) return say(error.message);
+  if(data.session) {
+    const {error:profileError} = await db.from("profiles").insert({
+      id:data.user.id,username
+    });
+    if(profileError) return say(profileError.message);
+    await load(data.user);
+  } else {
+    say("Проверьте почту для подтверждения регистрации.");
+  }
+}
+
+async function login() {
+  const {data,error} = await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+  if(error) return say(error.message);
+  await load(data.user);
+}
+
+async function logout() {
+  await db.auth.signOut();
+  currentUser = null;
+  admin = false;
+  screen("loginSection");
+}
+
+async function load(user) {
+  currentUser = user;
+  const {data,error} = await db.from("profiles")
+    .select("username,is_admin").eq("id",user.id).single();
+
+  if(error) return say(error.message);
+
+  admin = data.is_admin === true;
+  if(admin) {
+    screen("adminSection");
+    await loadAdmin();
+  } else {
+    screen("userSection");
+    $("userName").textContent = data.username;
+    await loadUser();
+  }
+}
+
+function statusText(s) {
+  return {pending:"НА ПРОВЕРКЕ",approved:"ПОДТВЕРЖДЕНО",rejected:"ОТКЛОНЕНО"}[s] || s;
+}
+
+async function loadUser() {
+  const {data,error} = await db.from("discoveries")
+    .select("*").eq("user_id",currentUser.id)
+    .order("created_at",{ascending:false});
+
+  if(error) return say(error.message);
+
+  $("userCount").textContent = String(
+    data.filter(x=>x.status==="approved").length
+  ).padStart(2,"0");
+
+  $("myEntries").innerHTML = data.map(x=>`
+    <div class="entry">
+      <div class="entry-head">
+        <span>${new Date(x.created_at).toLocaleDateString("ru-RU")}</span>
+        <span class="status">${statusText(x.status)}</span>
+      </div>
+      <p>${safe(x.description || "Без описания")}</p>
+    </div>
+  `).join("") || '<p class="notice">Отправок пока нет.</p>';
+}
+
+async function submitDiscovery() {
+  const file = $("photo").files[0];
+  const description = $("description").value.trim();
+
+  if(!file) return say("Добавьте фотографию.");
+  if(!file.type.startsWith("image/")) return say("Нужен файл изображения.");
+  if(file.size > 8*1024*1024) return say("Максимальный размер — 8 МБ.");
+
+  const path = currentUser.id + "/" + crypto.randomUUID() + ".jpg";
+
+  say("Загрузка фотографии...");
+
+  const {error:uploadError} = await db.storage.from("discoveries")
+    .upload(path,file);
+
+  if(uploadError) return say(uploadError.message);
+
+  const {error} = await db.from("discoveries").insert({
+    user_id:currentUser.id,
+    description,
+    photo_path:path
+  });
+
+  if(error) return say(error.message);
+
+  $("description").value = "";
+  $("photo").value = "";
+  say("Отправлено на проверку.");
+  await loadUser();
+}
+
+async function loadAdmin() {
+  const [{data:profiles,error:pError},
+         {data:items,error:iError}] = await Promise.all([
+    db.from("profiles").select("id,username,created_at"),
+    db.from("discoveries").select("*").order("created_at",{ascending:false})
+  ]);
+
+  if(pError || iError) return say((pError || iError).message);
+
+  $("totalUsers").textContent = profiles.length;
+  $("totalFinds").textContent = items.filter(x=>x.status==="approved").length;
+
+  $("userList").innerHTML = profiles.map(p=>{
+    const count = items.filter(x=>x.user_id===p.id && x.status==="approved").length;
+    return `<div class="entry">
+      <div class="entry-head">
+        <strong>${safe(p.username)}</strong>
+        <span class="status">${count} НАХОДОК</span>
+      </div>
+    </div>`;
+  }).join("");
+
+  const rendered = await Promise.all(items.map(async x=>{
+    const p = profiles.find(y=>y.id===x.user_id);
+    const {data} = await db.storage.from("discoveries")
+      .createSignedUrl(x.photo_path,3600);
+
+    return `<div class="entry">
+      <div class="entry-head">
+        <strong>${safe(p?.username || "Участник")}</strong>
+        <span class="status">${statusText(x.status)}</span>
+      </div>
+      <p>${safe(x.description || "Без описания")}</p>
+      ${data?.signedUrl ? `<img src="${data.signedUrl}" alt="Находка">` : ""}
+      ${x.status==="pending" ? `
+        <div class="actions">
+          <button onclick="review('${x.id}','approved')">ПОДТВЕРДИТЬ</button>
+          <button class="reject" onclick="review('${x.id}','rejected')">ОТКЛОНИТЬ</button>
+        </div>` : ""}
+    </div>`;
+  }));
+
+  $("submissionList").innerHTML = rendered.join("") ||
+    '<p class="notice">Отправок пока нет.</p>';
+}
+
+async function review(id,status) {
+  if(!admin) return say("Нет доступа.");
+
+  const {error} = await db.from("discoveries")
+    .update({status}).eq("id",id);
+
+  if(error) return say(error.message);
+  say("Статус обновлён.");
+  await loadAdmin();
+}
+
+db.auth.getSession().then(({data})=>{
+  if(data.session) load(data.session.user);
+});
+</script>
 </body>
 </html>
