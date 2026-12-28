@@ -3,7 +3,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
 <title>VEJRÖV®</title>
 
@@ -14,121 +14,150 @@
   box-sizing: border-box;
 }
 
-html, body {
-  width: 100%;
-  min-height: 100%;
-  background: #080808;
-}
-
 body {
+  min-height: 100svh;
+  background: #080808;
   color: #eeeae2;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .landing {
   min-height: 100svh;
-  width: 100%;
-  padding: 30px 24px;
+  padding: 30px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 42px;
   text-align: center;
-}
-
-.logo {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  gap: 38px;
 }
 
 .logo img {
   display: block;
-  width: min(68vw, 340px);
-  max-height: 27svh;
+  width: min(70vw, 320px);
   height: auto;
-  object-fit: contain;
 }
 
-.information {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 26px;
-}
-
-.instruction {
-  max-width: 330px;
+.message {
+  max-width: 340px;
   font-size: 11px;
-  line-height: 1.9;
+  line-height: 2;
   font-weight: 600;
-  letter-spacing: 0.13em;
+  letter-spacing: .12em;
   text-transform: uppercase;
-  color: #eeeae2;
 }
 
-.instagram {
-  display: inline-block;
+.message .opening {
   color: #a8322b;
+  margin-bottom: 14px;
+}
+
+.about {
+  color: #eeeae2;
   font-size: 11px;
-  letter-spacing: 0.22em;
+  letter-spacing: .2em;
   text-decoration: none;
   text-transform: uppercase;
   border-bottom: 1px solid #a8322b;
   padding-bottom: 7px;
-  transition: opacity .2s ease;
 }
 
-.instagram:hover {
-  opacity: .6;
+.instagram {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #a8322b;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: .2em;
+}
+
+.instagram-icon {
+  width: 23px;
+  height: 23px;
+  border: 2px solid #a8322b;
+  border-radius: 7px;
+  position: relative;
+}
+
+.instagram-icon::before {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #a8322b;
+  border-radius: 50%;
+  top: 5px;
+  left: 5px;
+}
+
+.instagram-icon::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #a8322b;
+  border-radius: 50%;
+  top: 3px;
+  right: 3px;
+}
+
+.signature {
+  font-family: Georgia, serif;
+  font-size: 12px;
+  letter-spacing: .12em;
+  color: #aaa69e;
+  opacity: .7;
 }
 
 @media (max-width: 480px) {
   .landing {
-    gap: 36px;
-    padding: 24px 20px;
+    gap: 32px;
   }
 
   .logo img {
     width: min(72vw, 290px);
-    max-height: 23svh;
-  }
-
-  .instruction {
-    font-size: 10px;
   }
 }
 </style>
 </head>
 
 <body>
-
 <main class="landing">
 
   <div class="logo">
-    <img src="images/file_00000000a17c921083bb0f47eace4e6b.png" alt="VEJRÖV">
-  </div>
-
-  <div class="information">
-    <p class="instruction">
-      ОТПРАВЬ ФОТО МЕСТА<br>
-      В НАШ DIRECT В INSTAGRAM<br>
-      И ПОЛУЧИ РАННИЙ ДОСТУП.
-    </p>
-
-    <a
-      class="instagram"
-      href="https://instagram.com/vejr.ow"
-      target="_blank"
-      rel="noopener noreferrer"
+    <img
+      src="images/file_00000000a17c921083bb0f47eace4e6b.png"
+      alt="VEJRÖV"
     >
-      INSTAGRAM ↗
-    </a>
   </div>
+
+  <section class="message">
+    <p class="opening">Ты нашёл нас.</p>
+    <p>
+      Отправь фото места<br>
+      с QR-кодом и получи<br>
+      ранний доступ.
+    </p>
+  </section>
+
+  <a class="about"
+     href="https://www.instagram.com/vejr.ow/"
+     target="_blank"
+     rel="noopener noreferrer">
+    Кто мы? ↗
+  </a>
+
+  <a class="instagram"
+     href="https://www.instagram.com/vejr.ow/"
+     target="_blank"
+     rel="noopener noreferrer">
+    <span class="instagram-icon"></span>
+    <span>VEJR.OW</span>
+  </a>
+
+  <div class="signature">vjrv</div>
 
 </main>
-
 </body>
 </html>
