@@ -1,1 +1,239 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>О бренде — VEJRÖV®</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #000;
+  --white: #eeeae4;
+  --red: #a8322b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--black);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Space Mono', monospace;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* HEADER */
+
+header {
+  height: 90px;
+  padding: 24px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #292929;
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.logo img {
+  display: block;
+  width: 95px;
+  height: auto;
+}
+
+.back {
+  font-size: 10px;
+  letter-spacing: .1em;
+  transition: color .2s;
+}
+
+.back:hover {
+  color: var(--red);
+}
+
+/* CONTENT */
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 100px 7% 120px;
+}
+
+.eyebrow {
+  color: var(--red);
+  font-size: 10px;
+  letter-spacing: .2em;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Oswald', Impact, sans-serif;
+  font-size: clamp(75px, 15vw, 150px);
+  line-height: .82;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  margin-bottom: 65px;
+}
+
+.description {
+  max-width: 620px;
+  font-size: 12px;
+  line-height: 2.2;
+  color: #c3beb6;
+}
+
+.description strong {
+  color: var(--white);
+  font-weight: 700;
+}
+
+.divider {
+  height: 1px;
+  background: #333;
+  margin: 65px 0 30px;
+}
+
+.brand-index {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #777;
+  font-size: 9px;
+  letter-spacing: .15em;
+}
+
+.brand-index span:last-child {
+  color: var(--red);
+}
+
+/* FOOTER */
+
+footer {
+  padding: 22px 5%;
+  border-top: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  color: #777;
+  font-size: 10px;
+}
+
+footer a {
+  color: var(--white);
+}
+
+footer a:hover {
+  color: var(--red);
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+  header {
+    height: 80px;
+  }
+
+  .logo img {
+    width: 82px;
+  }
+
+  main {
+    padding: 85px 6% 100px;
+  }
+
+  h1 {
+    margin-bottom: 48px;
+  }
+
+  .description {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <a class="back" href="index.html">← НАЗАД</a>
+
+  <a class="logo" href="index.html">
+    <img
+      src="images/file_00000000a17c921083bb0f47eace4e6b.png"
+      alt="VEJRÖV"
+    >
+  </a>
+
+</header>
+
+<main>
+
+  <div class="eyebrow">VEJRÖV® — БИШКЕК</div>
+
+  <h1>О<br>БРЕНДЕ.</h1>
+
+  <div class="description">
+
+    <strong>VEJRÖV</strong> — независимый проект из Бишкека.
+
+    <br><br>
+
+    Мы рассматриваем одежду как форму самовыражения,
+    исследуя силуэт, конструкцию и детали.
+
+    <br><br>
+
+    В основе проекта — собственный визуальный язык,
+    внимание к форме и интерес к городской среде.
+
+    <br><br>
+
+    Каждый выпуск — отдельная глава.
+    Без лишнего шума. Без необходимости объяснять больше.
+
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="brand-index">
+    <span>НЕЗАВИСИМЫЙ ПРОЕКТ</span>
+    <span>VEJRÖV® — 001</span>
+  </div>
+
+</main>
+
+<footer>
+  <span>VEJRÖV®</span>
+
+  <a
+    href="https://www.instagram.com/vejr.ow/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >INSTAGRAM ↗</a>
+</footer>
+
+</body>
+</html>
+
