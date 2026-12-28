@@ -2,98 +2,120 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080808">
-  <title>VEJRÖV®</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>VEJRÖV®</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    body {
-      min-height: 100svh;
-      background: #080808;
-      color: #eeeae2;
-      font-family: Arial, Helvetica, sans-serif;
-    }
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background: #080808;
+}
 
-    .landing {
-      min-height: 100svh;
-      width: 100%;
-      padding: 32px 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
+body {
+  color: #eeeae2;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-    .logo {
-      font-size: clamp(3.5rem, 13vw, 9rem);
-      font-weight: 900;
-      letter-spacing: -0.09em;
-      line-height: 1;
-      margin-bottom: 65px;
-    }
+.landing {
+  min-height: 100svh;
+  width: 100%;
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 42px;
+  text-align: center;
+}
 
-    .logo span {
-      color: #a8322b;
-    }
+.logo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-    .instruction {
-      max-width: 420px;
-      font-size: clamp(0.85rem, 2vw, 1.05rem);
-      line-height: 1.8;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 500;
-      margin-bottom: 35px;
-    }
+.logo img {
+  display: block;
+  width: min(68vw, 340px);
+  max-height: 27svh;
+  height: auto;
+  object-fit: contain;
+}
 
-    .instagram {
-      color: #a8322b;
-      text-decoration: none;
-      font-size: 0.8rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      border-bottom: 1px solid #a8322b;
-      padding-bottom: 8px;
-      transition: opacity 0.25s ease;
-    }
+.information {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
 
-    .instagram:hover {
-      opacity: 0.6;
-    }
+.instruction {
+  max-width: 330px;
+  font-size: 11px;
+  line-height: 1.9;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: #eeeae2;
+}
 
-    @media (max-width: 600px) {
-      .logo {
-        margin-bottom: 55px;
-      }
+.instagram {
+  display: inline-block;
+  color: #a8322b;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-bottom: 1px solid #a8322b;
+  padding-bottom: 7px;
+  transition: opacity .2s ease;
+}
 
-      .instruction {
-        max-width: 310px;
-        font-size: 0.8rem;
-      }
-    }
-  </style>
+.instagram:hover {
+  opacity: .6;
+}
+
+@media (max-width: 480px) {
+  .landing {
+    gap: 36px;
+    padding: 24px 20px;
+  }
+
+  .logo img {
+    width: min(72vw, 290px);
+    max-height: 23svh;
+  }
+
+  .instruction {
+    font-size: 10px;
+  }
+}
+</style>
 </head>
 
 <body>
-  <main class="landing">
 
-    <div class="logo">
-  <img src="images/file_00000000a17c921083bb0f47eace4e6b.png"
-       alt="VEJRÖV®">
-    </div>
+<main class="landing">
 
+  <div class="logo">
+    <img src="images/file_00000000a17c921083bb0f47eace4e6b.png" alt="VEJRÖV">
+  </div>
+
+  <div class="information">
     <p class="instruction">
-      Отправь фото места<br>
-      в наш Direct в Instagram<br>
-      и получи ранний доступ.
+      ОТПРАВЬ ФОТО МЕСТА<br>
+      В НАШ DIRECT В INSTAGRAM<br>
+      И ПОЛУЧИ РАННИЙ ДОСТУП.
     </p>
 
     <a
@@ -102,9 +124,11 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      Instagram ↗
+      INSTAGRAM ↗
     </a>
+  </div>
 
-  </main>
+</main>
+
 </body>
 </html>
